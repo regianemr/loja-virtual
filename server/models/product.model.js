@@ -1,0 +1,65 @@
+import mongoose from "mongoose";
+
+const productSchema = new mongoose.Schema({
+  name: {
+    type: String,
+  },
+  image: {
+    type: String,
+    default: []
+  },
+  category: [
+    {
+    type: mongoose.Schema.ObjectId,
+    ref: 'category'
+    }
+  ],
+  subCategory: [
+    {
+    type: mongoose.Schema.ObjectId,
+    ref: 'subCategory'
+    }
+  ],
+  unit: {
+    type: String,
+    default: ""
+  },
+  stok: {
+    type: Number,
+    default: null
+  },
+  price: {
+    type: Number,
+    default: true
+  },
+  discount: {
+    type: Number,
+    default: true
+  },
+  description: {
+    type: String,
+    default: ""
+  },
+  more_details: {
+    type: Object,
+    default: {}
+  },
+  publish: {
+    type: Boolean,
+    default: true
+  }
+}, {
+  timestamps: true
+})
+
+productSchema.index({
+  name: "text",
+  description: 'text'
+}, {
+  name: 10,
+  description: 5
+})
+
+const ProductModel = mongoose.model("product", productSchema)
+
+export default ProductModel
