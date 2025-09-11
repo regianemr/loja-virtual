@@ -7,6 +7,7 @@ dotenv.config()
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import userRouter from './route/user.route.js';
 
 const app = express();
 app.use(cors({
@@ -25,6 +26,8 @@ const PORT = 8080 || process.env.PORT;
 app.get('/', (req, res) => {
   res.json({ message:'SERVIDOR OK' })
 })
+
+app.use("/api/user", userRouter)
 
 connectDB().then(() => {
   app.listen(PORT, () => {
