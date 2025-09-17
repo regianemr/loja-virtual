@@ -167,3 +167,32 @@ export async function loginController(req, res) {
     })
   }
 }
+
+export async function logoutController(req, res) {
+  try {
+    const userid = req.userId
+
+    const cookieOptions = {
+      httpOnly: true,
+      secure: true,
+      sameSite: "None"
+    }
+
+    res.clearCookie("accessToken", cookieOptions)
+    res.clearCookie("refreshToken", cookieOptions)
+
+    const removeRefreshToken = await UserModel.findByIdAndUpdate(userid, {refresh_token: ""})
+
+    return res.json({
+      message: "Saindo do sistema",
+      error: false,
+      success: true
+    })
+  } catch (error) {
+    return res.status(500).json({
+      message: error.message || error,
+      error: true,
+      success: false
+    })
+  }
+} 
